@@ -22,7 +22,8 @@ commit `HEAD`; older rows keep their real hashes.
 
 | Commit    | What it does |
 | --------- | ------------ |
-| `HEAD`    | Double spaces are gone from new drills. The focused builder joined tokens with a separator even when a token already began or ended with a space, so a space-containing focus pair produced two spaces and forced an extra keypress. A smart join adds a separator only when neither side owns one, and the drill service normalizes all whitespace to single spaces and trims before issuing. Backend tests cover both space-containing pair forms and a generated drill with repeated spaces. Backend 212 tests. |
+| `HEAD`    | The backend has a production image. `backend/Dockerfile` builds the jar with the Maven wrapper, copies only the artifact into a Java 17 JRE Alpine image, runs as a non-root user, sets a 75% memory ceiling, and exposes 8080. `.dockerignore` keeps target, VCS, IDE, screenshots, logs, and the local blueprint out of the context. The image was built on 2026-12-05 and ran against compose Postgres on the compose network; `/actuator/health` was UP and `GET /drills/next` returned a static drill. No secrets baked in. |
+| `2e20778` | Drills normalize whitespace and a space-containing focus pair can no longer create a double space. |
 | `a087fac` | The prompt wraps at real spaces and scrolls in a hidden-scrollbar box while keeping the active character visible. |
 | `c102409` | Resume restores amber and grey characters through per-position `correctness`. |
 | `633755f` | A `409` telemetry answer settles every queued batch for that closed session; completion then replays or shows the terminal copy. |
@@ -364,10 +365,11 @@ None of these blocks the app; they are the next things worth doing, in order.
 2. **Shared pacing, only if hosted on more than one instance.** The sign-in
    bucket is per process, so two instances each allow the full burst. A shared
    counter in Postgres would fix it; a single instance does not need one.
-3. **Production packaging.** No `Dockerfile` or deploy pipeline yet. Add a
-   multi-stage backend image, Azure Container Apps or App Service, managed
-   Postgres with SSL, and Vercel for the frontend. Keep one backend replica until
-   shared sign-in pacing and scheduled-job leadership exist.
+3. **Production packaging.** The backend image exists at `backend/Dockerfile`
+   and was built and started against compose Postgres on 2026-12-05. Still open:
+   a deploy pipeline, hosted Postgres with SSL, and one backend replica until
+   shared sign-in pacing and scheduled-job leadership exist. Frontend deployment
+   config is ready.
 
 ## Housekeeping
 

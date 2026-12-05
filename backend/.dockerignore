@@ -1,0 +1,8 @@
+target
+.mvn/wrapper/maven-wrapper.jar
+.git
+.gitignore
+.idea
+.openchamber
+0error_blueprint.md
+*.log

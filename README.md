@@ -165,6 +165,26 @@ The frontend takes one optional variable, `VITE_API_BASE_URL`. Leave it empty in
 development so the Vite proxy is used; set it when the API lives on another
 origin.
 
+### Backend image
+
+`backend/Dockerfile` builds with the Maven wrapper, then runs the jar as a
+non-root user on a Java 17 JRE. Secrets are never baked in; pass the same
+variables the local run uses.
+
+```bash
+docker build -t 0error-backend ./backend
+docker run --rm -p 8080:8080 \
+  -e DB_HOST=postgres -e DB_PORT=5432 -e DB_NAME=0error \
+  -e DB_USER=0error -e DB_PASSWORD=0error_dev \
+  -e CORS_ALLOWED_ORIGINS=https://your-frontend.example \
+  -e DRILL_AI_ENABLED=false \
+  0error-backend
+```
+
+On the compose network, `DB_HOST=postgres`. From the host, use `host.docker.internal`
+or the managed database host. The image was built and answered `/actuator/health`
+plus a guest drill against compose Postgres on 2026-12-05.
+
 ### Deploying the frontend
 
 Vercel uses `frontend/vercel.json`: Vite build, `dist` output, SPA rewrite that
