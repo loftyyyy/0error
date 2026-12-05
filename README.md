@@ -165,6 +165,10 @@ The frontend takes one optional variable, `VITE_API_BASE_URL`. Leave it empty in
 development so the Vite proxy is used; set it when the API lives on another
 origin.
 
+GitHub Actions runs the same gates on every push to `main` and every pull
+request: backend tests against a Postgres service, then frontend lint, unit tests,
+and production build.
+
 ### Backend image
 
 `backend/Dockerfile` builds with the Maven wrapper, then runs the jar as a

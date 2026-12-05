@@ -22,7 +22,8 @@ commit `HEAD`; older rows keep their real hashes.
 
 | Commit    | What it does |
 | --------- | ------------ |
-| `HEAD`    | The backend has a production image. `backend/Dockerfile` builds the jar with the Maven wrapper, copies only the artifact into a Java 17 JRE Alpine image, runs as a non-root user, sets a 75% memory ceiling, and exposes 8080. `.dockerignore` keeps target, VCS, IDE, screenshots, logs, and the local blueprint out of the context. The image was built on 2026-12-05 and ran against compose Postgres on the compose network; `/actuator/health` was UP and `GET /drills/next` returned a static drill. No secrets baked in. |
+| `HEAD`    | CI now gates both halves. `.github/workflows/ci.yml` runs backend `./mvnw test` against a Postgres 18 service with integration tests enabled, then frontend `npm ci`, lint, unit tests, and production build. It runs on every push to `main` and every pull request. Playwright stays a local gate for now. |
+| `75628dc` | The backend has a production image: multi-stage Java 17 build, non-root runtime, compose-verified health and drill. |
 | `2e20778` | Drills normalize whitespace and a space-containing focus pair can no longer create a double space. |
 | `a087fac` | The prompt wraps at real spaces and scrolls in a hidden-scrollbar box while keeping the active character visible. |
 | `c102409` | Resume restores amber and grey characters through per-position `correctness`. |
@@ -366,10 +367,10 @@ None of these blocks the app; they are the next things worth doing, in order.
    bucket is per process, so two instances each allow the full burst. A shared
    counter in Postgres would fix it; a single instance does not need one.
 3. **Production packaging.** The backend image exists at `backend/Dockerfile`
-   and was built and started against compose Postgres on 2026-12-05. Still open:
-   a deploy pipeline, hosted Postgres with SSL, and one backend replica until
-   shared sign-in pacing and scheduled-job leadership exist. Frontend deployment
-   config is ready.
+   and was built and started against compose Postgres on 2026-12-05. GitHub
+   Actions now gates both halves. Still open: a deploy pipeline, hosted Postgres
+   with SSL, and one backend replica until shared sign-in pacing and scheduled-job
+   leadership exist. Frontend deployment config is ready.
 
 ## Housekeeping
 
