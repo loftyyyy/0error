@@ -167,7 +167,9 @@ origin.
 
 GitHub Actions runs the same gates on every push to `main` and every pull
 request: backend tests against a Postgres service, then frontend lint, unit tests,
-and production build.
+and production build. On `main`, a publish job then builds the backend image and
+pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag using the
+built-in `GITHUB_TOKEN`.
 
 ### Backend image
 

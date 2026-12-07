@@ -22,7 +22,9 @@ commit `HEAD`; older rows keep their real hashes.
 
 | Commit    | What it does |
 | --------- | ------------ |
-| `HEAD`    | CI now gates both halves. `.github/workflows/ci.yml` runs backend `./mvnw test` against a Postgres 18 service with integration tests enabled, then frontend `npm ci`, lint, unit tests, and production build. It runs on every push to `main` and every pull request. Playwright stays a local gate for now. |
+| `HEAD`    | CI now publishes. The workflow is `ci-cd`: backend tests against Postgres 18 and frontend lint/test/build gate every push and pull request; on `main`, a `publish` job builds `backend/Dockerfile` and pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag with the built-in `GITHUB_TOKEN`. No registry secret is needed. The earlier red run was the missing executable bit on `backend/mvnw`; the following run passed both jobs. |
+| `3cab1db` | `backend/mvnw` gains the executable bit so Actions can run it. |
+| `54cb866` | CI gates backend tests and frontend lint, unit tests, and build. |
 | `75628dc` | The backend has a production image: multi-stage Java 17 build, non-root runtime, compose-verified health and drill. |
 | `2e20778` | Drills normalize whitespace and a space-containing focus pair can no longer create a double space. |
 | `a087fac` | The prompt wraps at real spaces and scrolls in a hidden-scrollbar box while keeping the active character visible. |
