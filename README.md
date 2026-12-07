@@ -169,7 +169,14 @@ GitHub Actions runs the same gates on every push to `main` and every pull
 request: backend tests against a Postgres service, then frontend lint, unit tests,
 and production build. On `main`, a publish job then builds the backend image and
 pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag using the
-built-in `GITHUB_TOKEN`.
+built-in `GITHUB_TOKEN`. GHCR packages start private even on a public repo, so
+either switch the package to public under the repository's Packages settings or
+authenticate before pulling:
+
+```bash
+docker login ghcr.io
+docker pull ghcr.io/<owner>/0error-backend:latest
+```
 
 ### Backend image
 

@@ -22,7 +22,7 @@ commit `HEAD`; older rows keep their real hashes.
 
 | Commit    | What it does |
 | --------- | ------------ |
-| `HEAD`    | CI now publishes. The workflow is `ci-cd`: backend tests against Postgres 18 and frontend lint/test/build gate every push and pull request; on `main`, a `publish` job builds `backend/Dockerfile` and pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag with the built-in `GITHUB_TOKEN`. No registry secret is needed. The earlier red run was the missing executable bit on `backend/mvnw`; the following run passed both jobs. |
+| `HEAD`    | CI now publishes. The workflow is `ci-cd`: backend tests against Postgres 18 and frontend lint/test/build gate every push and pull request; on `main`, a `publish` job builds `backend/Dockerfile` and pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag with the built-in `GITHUB_TOKEN`. No registry secret is needed. The earlier red run was the missing executable bit on `backend/mvnw`; run 3 passed all three jobs, including the first image push. |
 | `3cab1db` | `backend/mvnw` gains the executable bit so Actions can run it. |
 | `54cb866` | CI gates backend tests and frontend lint, unit tests, and build. |
 | `75628dc` | The backend has a production image: multi-stage Java 17 build, non-root runtime, compose-verified health and drill. |
@@ -370,9 +370,12 @@ None of these blocks the app; they are the next things worth doing, in order.
    counter in Postgres would fix it; a single instance does not need one.
 3. **Production packaging.** The backend image exists at `backend/Dockerfile`
    and was built and started against compose Postgres on 2026-12-05. GitHub
-   Actions now gates both halves. Still open: a deploy pipeline, hosted Postgres
-   with SSL, and one backend replica until shared sign-in pacing and scheduled-job
-   leadership exist. Frontend deployment config is ready.
+   Actions gates both halves and, on `main`, the `publish` job built and pushed
+   `ghcr.io/loftyyyy/0error-backend` (`latest` and short SHA) on 2026-12-07; the
+   package is private by default, so a consumer logs in or makes it public. Still
+   open: a deploy pipeline, hosted Postgres with SSL, and one backend replica
+   until shared sign-in pacing and scheduled-job leadership exist. Frontend
+   deployment config is ready.
 
 ## Housekeeping
 
