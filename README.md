@@ -6,6 +6,21 @@ server turns those raw events into the metrics, and the next drill leans on
 whatever pair or finger still makes you hesitate. A drill requested for a pair
 must contain it; generated text that ignores the target is discarded.
 
+## Screenshots
+
+A home-row drill mid-typing: correct characters turn amber, the next key is lit
+on the keyboard, and the remaining text stays quiet.
+
+![A home-row drill with the next-key guide and amber correct characters](docs/screenshots/drill-light.png)
+
+The same drill in the dark palette.
+
+![The same drill in the dark theme](docs/screenshots/drill-dark.png)
+
+The scored result, with the coach note, tier ladder, and focus notes.
+
+![The result panel showing a passed gate, metrics, coach note, and tier ladder](docs/screenshots/result.png)
+
 ## How a session works
 
 1. The browser asks for the guest identity once and keeps the bearer token.

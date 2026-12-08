@@ -22,7 +22,9 @@ commit `HEAD`; older rows keep their real hashes.
 
 | Commit    | What it does |
 | --------- | ------------ |
-| `HEAD`    | CI now publishes. The workflow is `ci-cd`: backend tests against Postgres 18 and frontend lint/test/build gate every push and pull request; on `main`, a `publish` job builds `backend/Dockerfile` and pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag with the built-in `GITHUB_TOKEN`. No registry secret is needed. The earlier red run was the missing executable bit on `backend/mvnw`; run 3 passed all three jobs, including the first image push. |
+| `HEAD`    | README gains real screenshots captured through Playwright against the local stack: a mid-typing home-row drill in light and dark palettes, plus the scored result panel. Images live in `docs/screenshots/`; the throwaway capture spec was not committed. |
+| `4789f85` | Records the first green `ci-cd` run and the accounts for GHCR packages being private by default. |
+| `801c0e8` | CI publishes. The workflow is `ci-cd`: backend tests against Postgres 18 and frontend lint/test/build gate every push and pull request; on `main`, a `publish` job builds `backend/Dockerfile` and pushes `ghcr.io/<owner>/0error-backend:latest` plus a short-SHA tag with the built-in `GITHUB_TOKEN`. No registry secret is needed. The earlier red run was the missing executable bit on `backend/mvnw`. |
 | `3cab1db` | `backend/mvnw` gains the executable bit so Actions can run it. |
 | `54cb866` | CI gates backend tests and frontend lint, unit tests, and build. |
 | `75628dc` | The backend has a production image: multi-stage Java 17 build, non-root runtime, compose-verified health and drill. |
